@@ -1,0 +1,779 @@
+{
+  "info": {
+    "name": "Patient Voice API",
+    "description": "Complete API collection for testing Patient Voice API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "patient-voice-api"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "dev-api-key-12345",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Get Health Status",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the server is running (no authentication required)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Create Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('patient_id', jsonData.data.id);",
+                  "    pm.test('Patient created successfully', function () {",
+                  "        pm.expect(jsonData.success).to.be.true;",
+                  "        pm.expect(jsonData.data).to.have.property('id');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"1234567890\",\n  \"dateOfBirth\": \"1990-01-01\",\n  \"medicalHistory\": \"No known allergies\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/patients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "patients"]
+            },
+            "description": "Create a new patient record"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/patients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "patients"]
+            },
+            "description": "Retrieve all patient records"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Patient by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/patients/{{patient_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "patients", "{{patient_id}}"]
+            },
+            "description": "Retrieve a specific patient by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe Updated\",\n  \"phone\": \"0987654321\",\n  \"medicalHistory\": \"Updated medical history\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/patients/{{patient_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "patients", "{{patient_id}}"]
+            },
+            "description": "Update an existing patient record"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Patient",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/patients/{{patient_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "patients", "{{patient_id}}"]
+            },
+            "description": "Delete a patient record"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recordings",
+      "item": [
+        {
+          "name": "Create Recording",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('recording_id', jsonData.data.id);",
+                  "    pm.test('Recording created successfully', function () {",
+                  "        pm.expect(jsonData.success).to.be.true;",
+                  "        pm.expect(jsonData.data).to.have.property('id');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": \"{{doctor_id}}\",\n  \"patientId\": \"{{patient_id}}\",\n  \"duration\": 180,\n  \"filePath\": \"/recordings/consultation-001.mp3\",\n  \"isPersonal\": false,\n  \"status\": \"pending\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recordings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings"]
+            },
+            "description": "Create a new voice recording"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Recordings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recordings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings"]
+            },
+            "description": "Retrieve all recordings"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recording by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recordings/{{recording_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings", "{{recording_id}}"]
+            },
+            "description": "Retrieve a specific recording by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recordings by Patient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recordings/patient/{{patient_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings", "patient", "{{patient_id}}"]
+            },
+            "description": "Retrieve all recordings for a specific patient"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recordings by Doctor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recordings/doctor/{{doctor_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings", "doctor", "{{doctor_id}}"]
+            },
+            "description": "Retrieve all recordings for a specific doctor"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Recording",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\",\n  \"duration\": 200\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recordings/{{recording_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings", "{{recording_id}}"]
+            },
+            "description": "Update a recording"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Recording",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/recordings/{{recording_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings", "{{recording_id}}"]
+            },
+            "description": "Delete a recording"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transcriptions",
+      "item": [
+        {
+          "name": "Create Transcription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('transcription_id', jsonData.data.id);",
+                  "    pm.test('Transcription created successfully', function () {",
+                  "        pm.expect(jsonData.success).to.be.true;",
+                  "        pm.expect(jsonData.data).to.have.property('id');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recordingId\": \"{{recording_id}}\",\n  \"content\": \"Patient reports mild headache for the past two days. No fever or other symptoms. Prescribed basic pain relief medication.\",\n  \"language\": \"en-US\",\n  \"confidence\": 0.95,\n  \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transcriptions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transcriptions"]
+            },
+            "description": "Create a new transcription from a recording"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transcription by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/transcriptions/{{transcription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transcriptions", "{{transcription_id}}"]
+            },
+            "description": "Retrieve a specific transcription by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transcription by Recording",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/transcriptions/recording/{{recording_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transcriptions", "recording", "{{recording_id}}"]
+            },
+            "description": "Retrieve transcription for a specific recording"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Transcription",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Updated transcription content: Patient reports mild headache for the past two days. No fever, nausea, or other symptoms. Prescribed basic pain relief medication and advised rest.\",\n  \"confidence\": 0.98\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transcriptions/{{transcription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transcriptions", "{{transcription_id}}"]
+            },
+            "description": "Update a transcription"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Transcription",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/transcriptions/{{transcription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transcriptions", "{{transcription_id}}"]
+            },
+            "description": "Delete a transcription"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Summaries",
+      "item": [
+        {
+          "name": "Create Summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('summary_id', jsonData.data.id);",
+                  "    pm.test('Summary created successfully', function () {",
+                  "        pm.expect(jsonData.success).to.be.true;",
+                  "        pm.expect(jsonData.data).to.have.property('id');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcriptionId\": \"{{transcription_id}}\",\n  \"content\": \"Chief Complaint: Mild headache for 2 days\\n\\nAssessment: Tension-type headache, likely stress-related\\n\\nPlan: Over-the-counter pain relief, rest, adequate hydration\\n\\nFollow-up: Return if symptoms worsen or persist beyond 1 week\",\n  \"symptoms\": [\"headache\", \"mild pain\"],\n  \"recommendations\": [\"Pain relief medication\", \"Rest\", \"Hydration\", \"Follow-up if needed\"],\n  \"reviewStatus\": \"pending\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/summaries",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries"]
+            },
+            "description": "Create a medical summary from a transcription"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Summary by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/summaries/{{summary_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "{{summary_id}}"]
+            },
+            "description": "Retrieve a specific summary by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Summary by Transcription",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/summaries/transcription/{{transcription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "transcription", "{{transcription_id}}"]
+            },
+            "description": "Retrieve summary for a specific transcription"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pending Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/summaries/pending",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "pending"]
+            },
+            "description": "Retrieve all summaries pending review"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Summary",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Updated summary content\",\n  \"symptoms\": [\"headache\", \"mild pain\", \"stress\"],\n  \"recommendations\": [\"Pain relief medication\", \"Rest\", \"Hydration\", \"Stress management\", \"Follow-up if needed\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/summaries/{{summary_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "{{summary_id}}"]
+            },
+            "description": "Update a summary"
+          },
+          "response": []
+        },
+        {
+          "name": "Review Summary",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewStatus\": \"approved\",\n  \"reviewerId\": \"{{reviewer_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/summaries/{{summary_id}}/review",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "{{summary_id}}", "review"]
+            },
+            "description": "Review and approve/reject a summary"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Summary",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/summaries/{{summary_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "{{summary_id}}"]
+            },
+            "description": "Delete a summary"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Complete Workflow",
+      "item": [
+        {
+          "name": "1. Create Patient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('workflow_patient_id', jsonData.data.id);",
+                  "    pm.environment.set('patient_id', jsonData.data.id);",
+                  "    console.log('Patient ID:', jsonData.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane.smith@example.com\",\n  \"phone\": \"5551234567\",\n  \"dateOfBirth\": \"1985-03-15\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/patients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "patients"]
+            },
+            "description": "Step 1: Create a patient"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Create Recording",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('workflow_recording_id', jsonData.data.id);",
+                  "    pm.environment.set('recording_id', jsonData.data.id);",
+                  "    console.log('Recording ID:', jsonData.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Generate a UUID for doctor if not exists",
+                  "if (!pm.environment.get('doctor_id')) {",
+                  "    pm.environment.set('doctor_id', pm.variables.replaceIn('{{$randomUUID}}'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": \"{{doctor_id}}\",\n  \"patientId\": \"{{workflow_patient_id}}\",\n  \"duration\": 240,\n  \"filePath\": \"/recordings/consultation-workflow.mp3\",\n  \"isPersonal\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recordings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recordings"]
+            },
+            "description": "Step 2: Create a recording for the patient"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Create Transcription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('workflow_transcription_id', jsonData.data.id);",
+                  "    pm.environment.set('transcription_id', jsonData.data.id);",
+                  "    console.log('Transcription ID:', jsonData.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recordingId\": \"{{workflow_recording_id}}\",\n  \"content\": \"Patient presents with persistent cough for one week. No fever. Chest sounds clear. Likely upper respiratory infection. Prescribed cough suppressant and advised plenty of fluids.\",\n  \"language\": \"en-US\",\n  \"confidence\": 0.92\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/transcriptions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "transcriptions"]
+            },
+            "description": "Step 3: Create transcription from recording"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Create Summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('workflow_summary_id', jsonData.data.id);",
+                  "    pm.environment.set('summary_id', jsonData.data.id);",
+                  "    console.log('Summary ID:', jsonData.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcriptionId\": \"{{workflow_transcription_id}}\",\n  \"content\": \"Diagnosis: Upper Respiratory Infection\\n\\nSymptoms: Persistent cough (7 days), no fever\\n\\nExamination: Clear chest sounds\\n\\nTreatment: Cough suppressant prescribed\\n\\nInstructions: Increase fluid intake, rest\\n\\nFollow-up: Return if symptoms worsen or persist beyond 2 weeks\",\n  \"symptoms\": [\"persistent cough\", \"no fever\"],\n  \"recommendations\": [\"Cough suppressant\", \"Plenty of fluids\", \"Rest\", \"Follow-up if needed\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/summaries",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries"]
+            },
+            "description": "Step 4: Create medical summary from transcription"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Review Summary",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Generate a UUID for reviewer if not exists",
+                  "if (!pm.environment.get('reviewer_id')) {",
+                  "    pm.environment.set('reviewer_id', pm.variables.replaceIn('{{$randomUUID}}'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewStatus\": \"approved\",\n  \"reviewerId\": \"{{reviewer_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/summaries/{{workflow_summary_id}}/review",
+              "host": ["{{base_url}}"],
+              "path": ["api", "summaries", "{{workflow_summary_id}}", "review"]
+            },
+            "description": "Step 5: Review and approve the summary"
+          },
+          "response": []
+        }
+      ],
+      "description": "Complete workflow from patient creation to summary review"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}

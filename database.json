@@ -1,0 +1,28 @@
+{
+  "patients": [
+    {
+      "id": "3c60cfff-2784-4499-9062-0a9c56802b38",
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "phone": "1234567890",
+      "dateOfBirth": "1990-01-01",
+      "medicalHistory": "No known allergies",
+      "createdAt": "2025-11-04T10:17:25.107Z",
+      "updatedAt": "2025-11-04T10:17:25.107Z"
+    },
+    {
+      "id": "5532dc36-a0f4-4afc-9134-97c8af6c11fa",
+      "name": "khadija ameksa",
+      "email": "ameksa@example.com",
+      "phone": "1234567890",
+      "dateOfBirth": "2005-09-15",
+      "medicalHistory": "No known allergies",
+      "createdAt": "2025-11-04T10:18:01.681Z",
+      "updatedAt": "2025-11-04T10:18:01.681Z"
+    }
+  ],
+  "recordings": [],
+  "transcriptions": [],
+  "summaries": [],
+  "users": []
+}
